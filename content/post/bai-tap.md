@@ -3,7 +3,7 @@ title: BAI TAP
 description: 'Ai cung xung dang duoc hanh phuc ma '
 draft: false
 date: '2026-11-13 22:45:00'
-lastmod: '2026-11-23 12:34:59'
+lastmod: '2026-12-03 00:11:43'
 cover: /images/covers/3a90ad1a95e5fce4dce17a1acbe219ad.jpg
 banner: /images/covers/3a90ad1a95e5fce4dce17a1acbe219ad.jpg
 math: true
@@ -171,7 +171,7 @@ Cụ thể khi lấy dư cho 7:
 [2, 9, 16, 23] đồng dư với 2 khi chia cho 7
 - Bộ t4: (26516898768098951538537004580010898043587981705886604305149700172550303687085, 105813669037626758429026513456768315990497484128455369631119933211539353233718)
 [3, 10, 17, 24] đồng dư với 3 khi chia cho 7
-- Bộ t5(10181932390606342984797619314056651327552025596130508844556750778309945230126, 78503692429730677142059750239398258877609501588065487476091196868671137924247)
+- Bộ t5:   (10181932390606342984797619314056651327552025596130508844556750778309945230126, 78503692429730677142059750239398258877609501588065487476091196868671137924247)
 [6, 13, 20, 27] đồng dư với 6 khi chia cho 7
 
 Vậy khi xét số dư của số thứ tự 1 vị trí khi chia cho 7 ta có thể biết được bộ (a,b) được áp dụng cho hàm LCG ở lần sinh số tại vị trí đó.
@@ -336,6 +336,42 @@ def main():
 
 main()
 ```
+### 2. Phân tích
+Bài này mã hóa file ảnh bằng cách xor từng bytes của file với các key được tạo ra từng 1 hàm sinh số ngẫu nhiên lcg đã biết trước a,c, m. Với độ dài các key chỉ lấy 4 bytes đầu.   
+Key đầu tiên được tạo bằng cách dùng hàm `hashlib.shake_128()` biến đổi password người dùng nhập vào, sau đó ép thành số nguyên 4 chữ số bằng hàm `int.from_bytes(m.digest(4), byteorder="big")`, cuối cùng chuyển thành bytes để xor với các bytes của file. 
+Key tiếp theo là phần tử được sinh ra từ hàm lcg biến đổi key trước đó.
+### 3. Khai thác
+File được mã hoá là 1 file ảnh png, vậy nên sẽ có format cố định, 16 bytes đầu là `89504e470d0a1a0a0000000d49484452`.  
+Biết được các bytes đầu,ta có thể xor với bản mã trả về sau khi mã hóa để tìm lại được key.  
+Bằng cách xor 4 bytes đầu của file png: `89504e47` xor với 4 bytes đầu của bản mã: `f51f4509`, ta được 4 bytes của key đầu tiên `7c4f0b4e`, cũng như seed khởi tạo của hàm lcg và từ đó tìm được toàn bộ các key tiếp theo và xor để khôi phục lại ảnh gốc.
+
+### 4. Lời giải
+``` python
+seed_hex='7c4f0b4e'
+seed_bytes=bytes.fromhex(seed_hex)
+seed= int.from_bytes(seed_bytes)
+def generate_keystream(i):
+    return (i * 3404970675 + 3553295105) % (2 ** 32)
+with open("Agury\content.txt","r") as f:
+    contents = f.read().strip()
+b = bytearray(bytes.fromhex(contents))
+keystream=seed
+for i in range(0, len(b), 4):
+    key = keystream.to_bytes(4, byteorder="big")
+    b[i + 0] ^= key[0]
+    if i + 1 >= len(b):
+        continue
+    b[i + 1] ^= key[1]
+    if i + 2 >= len(b):
+        continue
+    b[i + 2] ^= key[2]
+    if i + 3 >= len(b):
+        continue
+    b[i + 3] ^= key[3]
+    keystream = generate_keystream(keystream)
+open("flag.png", "wb").write(b)
+```
+
 ## Mandatory RSA
 ### 1. Đề bài 
 [known.txt](/files/bai-tap/known.txt)
