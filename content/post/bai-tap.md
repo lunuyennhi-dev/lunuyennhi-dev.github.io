@@ -3,7 +3,7 @@ title: BAI TAP
 description: 'Ai cung xung dang duoc hanh phuc ma '
 draft: false
 date: '2026-11-13 22:45:00'
-lastmod: '2026-12-03 00:11:43'
+lastmod: '2026-12-03 00:15:57'
 cover: /images/covers/3a90ad1a95e5fce4dce17a1acbe219ad.jpg
 banner: /images/covers/3a90ad1a95e5fce4dce17a1acbe219ad.jpg
 math: true
@@ -371,6 +371,8 @@ for i in range(0, len(b), 4):
     keystream = generate_keystream(keystream)
 open("flag.png", "wb").write(b)
 ```
+> **Flag:** 
+![bai-tap-1796231723602](/images/post/bai-tap/image-1796231723891.png)
 
 ## Mandatory RSA
 ### 1. Đề bài 
