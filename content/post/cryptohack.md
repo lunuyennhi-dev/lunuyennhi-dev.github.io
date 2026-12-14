@@ -2,8 +2,8 @@
 title: CRYPTOHACK
 description: CryptoHack write-ups and notes
 draft: false
-date: '2026-12-14 14:15:00'
-lastmod: '2026-12-14 14:15:38'
+date: '2026-12-13 14:15:00'
+lastmod: '2026-12-14 14:19:13'
 cover: /images/covers/cryptohack.webp
 banner: /images/covers/cryptohack.webp
 math: true
