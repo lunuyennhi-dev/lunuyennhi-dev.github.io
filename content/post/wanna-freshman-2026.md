@@ -3,7 +3,7 @@ title: 'WANNA FRESHMAN 2026 '
 description: Cuối kì NMLT
 draft: false
 date: '2026-12-13 13:58:00'
-lastmod: '2026-12-14 15:15:59'
+lastmod: '2026-12-14 15:17:42'
 cover: /images/covers/CSS.webp
 banner: /images/covers/CSS.webp
 math: true
@@ -227,7 +227,7 @@ e1 = 553687
 e2 = 654011
 c = 108336834413647601428914877995572708616508137320576754753990516270916921742660046816640531165355955032638451752485407432721391961878675739391096333151918919551114441651896407325610138403058506431641328936417078213539112078829933844533959213059684754121719776443555721263319112533957610145916132415576767988617
 ```
-## Phân tích
+### Phân tích
 Đây là bài RSA cơ bản, flag được mã hóa RSA hai lần với 2 bộ khóa công khai lần lượt là (N1,e1) và (N2,e2).  
 
 Bài toán khó của thuật mã hóa RSA là phân tích modulo N thành thừa số nguyên tố để tìm khóa riêng d theo công thức   
