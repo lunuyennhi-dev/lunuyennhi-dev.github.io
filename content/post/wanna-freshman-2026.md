@@ -3,7 +3,7 @@ title: 'WANNA FRESHMAN 2026 '
 description: Cuối kì NMLT
 draft: false
 date: '2026-12-13 13:58:00'
-lastmod: '2026-12-14 15:14:20'
+lastmod: '2026-12-14 15:15:59'
 cover: /images/covers/CSS.webp
 banner: /images/covers/CSS.webp
 math: true
@@ -313,7 +313,7 @@ q = nextprime(nextprime(p))
 a = getPrime(2048)
 b = nextprime(nextprime(a))
 ```
-Ta có q, b được tạo từ hàm `nextprime()` nên $(p,q)$ và $(a,b)$ là các cặp số nguyên tố gần nhau và $p<q$, $a<b$
+Ta có q, b được tạo từ hàm `nextprime()` nên $(p,q)$ và $(a,b)$ là các cặp số nguyên tố gần nhau và $ p<q $, $a<b$
 
 Với gợi ý là Fermat
 Ta nghĩ đến thuật attack **Fermat Factorization**, thuật toán này cho phép ta phân tích nhanh số N thành thừa số nguyên tố nếu N là tích của 2 số gần nhau, ưu tiên các cặp số có độ chênh lệch nhỏ nhất.
@@ -326,7 +326,7 @@ Từ đó ta biết khi dùng thuật attack **Fermat Factorization** cho tích 
 $p,a$ có tính giao hoán nên không cần biết thứ tự trả về của cặp $(pb,qa)$ ta vẫn tìm được các thừa số cần tính.
 
 Tới đây bài toán trở nên đơn giản, ta có thể tính được khóa riêng d tương ứng và khôi phục FLAG.
-## Thuật Fermat Factorization
+### Thuật Fermat Factorization
 
 Với $N = p \cdot q$, và $p, q$ là 2 số nguyên tố lẻ gần nhau có hiệu $p - q = \Delta$ (giả sử $p > q$).
 
