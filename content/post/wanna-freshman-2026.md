@@ -3,7 +3,7 @@ title: 'WANNA FRESHMAN 2026 '
 description: Cuối kì NMLT
 draft: false
 date: '2026-12-14 13:58:00'
-lastmod: '2026-12-14 14:14:05'
+lastmod: '2026-12-14 14:23:36'
 cover: /images/covers/CSS.webp
 banner: /images/covers/CSS.webp
 math: true
@@ -20,12 +20,12 @@ Trong giải này mình làm được 4 câu thuộc mảng crypto
 - Beginner 3
 - Làng xì mi
 ## [Beginner 1]
-**Category**: Crypto
-**Points**: 100
-**Author**: R1muru
+**Category**: Crypto  
+**Points**: 100  
+**Author**: R1muru  
 **Solved by**:Lun
 ### Đề
-![image](/images/covers/CSS.webp)
+![image](https://hackmd.io/_uploads/H1_LZ5ilXx.png)
 chall.py
 ``` python=
 import os
@@ -90,9 +90,9 @@ print(FLAG.decode())
 ```
 >**Flag:** W1{r_in_X0r_m34ns_RiCkRoLl}
 ## [Beginner 2]
-**Category**: Crypto
-**Points**: 100
-**Author**: R1muru
+**Category**: Crypto  
+**Points**: 100  
+**Author**: R1muru  
 **Solved by**:Lun
 ### Đề 
 ![image](https://hackmd.io/_uploads/SJgc29jlmx.png)
@@ -180,10 +180,10 @@ print(flag)
 > Bài này giống một chall trên cryptohack mà mình đã từng làm và có viết wu https://lunuyennhi-dev.github.io/post/mathematics/
 > 
 ## [Beginner 3 - Patch 2]
-**Category**: Crypto
-**Points**: 100
-**Author**: R1muru
-**Solved by**:Lun
+**Category**: Crypto  
+**Points**: 100  
+**Author**: R1muru  
+**Solved by**:Lun  
 ### Đề
 ![image](https://hackmd.io/_uploads/SyVKEoilmg.png)
 chall.py
@@ -228,17 +228,17 @@ e2 = 654011
 c = 108336834413647601428914877995572708616508137320576754753990516270916921742660046816640531165355955032638451752485407432721391961878675739391096333151918919551114441651896407325610138403058506431641328936417078213539112078829933844533959213059684754121719776443555721263319112533957610145916132415576767988617
 ```
 ## Phân tích
-Đây là bài RSA cơ bản, flag được mã hóa RSA hai lần với 2 bộ khóa công khai lần lượt là (N1,e1) và (N2,e2).
-Bài toán khó của thuật mã hóa RSA là phân tích modulo N thành thừa số nguyên tố để tìm khóa riêng d theo công thức 
-$d = e^{-1} \bmod \varphi(N)$
-Trong đó 
+Đây là bài RSA cơ bản, flag được mã hóa RSA hai lần với 2 bộ khóa công khai lần lượt là (N1,e1) và (N2,e2).  
+
+Bài toán khó của thuật mã hóa RSA là phân tích modulo N thành thừa số nguyên tố để tìm khóa riêng d theo công thức   
+$d = e^{-1} \bmod \varphi(N)$  
+Trong đó   
 $\varphi(N)= (p-1)(q-1)$ với $N=pq$ 
 
-Trong bài này, khóa công khai N1, N2 được tạo bằng cách
-$N1 = p * q$
-$N2 = p * r$
-Đây là điểm yếu của bài, N1,N2 có chung thừa số
-nguyên tố p, nên ta có thể tìm p bằng cách tính ước chung lớn nhất của (N1,N2).
+Trong bài này, khóa công khai N1, N2 được tạo bằng cách  
+$N1 = p * q$  
+$N2 = p * r$  
+Đây là điểm yếu của bài, N1,N2 có chung thừa số nguyên tố p, nên ta có thể tìm p bằng cách tính ước chung lớn nhất của (N1,N2).  
 Sau khi tìm được p thì việc tìm lại q,r là dễ dàng, từ đó tính được khóa riêng d1, d2 tương ứng và khôi phục được FLAG.
 
 ### Script giải
@@ -263,9 +263,9 @@ print(FLAG.decode())
 ```
 > **Flag:** W1{ch1ck3n_1s_d3lici0us_f8u34y7}
 ## [Làng xì mi]
-**Category**: Crypto
-**Points**: 358
-**Author**: VuiVe
+**Category**: Crypto  
+**Points**: 358  
+**Author**: VuiVe  
 **Solved by**:Lun
 ### Đề
 ![image](https://hackmd.io/_uploads/Hy-W4hsxQg.png)
