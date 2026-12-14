@@ -3,7 +3,7 @@ title: 'WANNA FRESHMAN 2026 '
 description: Cuối kì NMLT
 draft: false
 date: '2026-12-13 13:58:00'
-lastmod: '2026-12-14 14:43:18'
+lastmod: '2026-12-14 15:14:20'
 cover: /images/covers/CSS.webp
 banner: /images/covers/CSS.webp
 math: true
